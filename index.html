@@ -13,10 +13,10 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-main{min-height:100%;display:grid;grid-template-rows:auto 1fr auto;max-width:720px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom))}
+main{max-width:720px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom))}
 h1{font-size:clamp(34px,8vw,52px);line-height:1.05;font-weight:800;margin:8px 0 6px}
 .lead{color:var(--soft);margin:4px 0 18px;font-size:clamp(18px,4.6vw,21px)}
-.deck{display:flex;align-items:start;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none;border-radius:22px}
+.deck{display:flex;align-items:start;overflow-y:hidden;transition:height .25s;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none;border-radius:22px}
 .deck::-webkit-scrollbar{display:none}
 .card{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-rows:auto auto;background:var(--deep);border-radius:22px;overflow:hidden}
 .card svg{display:block;width:100%;height:auto;aspect-ratio:4/3}
@@ -38,7 +38,7 @@ button[disabled]{opacity:.35;cursor:default}
 .reveal{background:transparent;gap:14px}
 .site{display:block;width:100%;height:max(440px,62vh);border:0;border-radius:22px;background:#fff}
 .from{margin:22px 0 0;color:var(--soft);text-align:center}
-@media(prefers-reduced-motion:no-preference){.deck{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){.deck{transition:none}}
 </style>
 </head>
 <body>
@@ -90,14 +90,17 @@ button[disabled]{opacity:.35;cursor:default}
 <g fill="#ffe08a" opacity=".85">
 <rect x="150" y="192" width="100" height="5" rx="2.5"/><rect x="165" y="206" width="70" height="5" rx="2.5"/><rect x="178" y="221" width="44" height="4" rx="2"/><rect x="186" y="238" width="28" height="4" rx="2"/><rect x="192" y="256" width="16" height="3" rx="1.5"/>
 </g>
-<g transform="translate(96 196) rotate(-28)">
-<path d="M-44 6 C-30 -16 10 -22 34 -10 C42 -6 48 -2 54 -2 C48 2 42 4 36 6 C14 14 -20 16 -44 6 Z" fill="#2a2550"/>
-<path d="M-6 -16 C-2 -28 6 -32 12 -30 C6 -24 4 -18 4 -14 Z" fill="#2a2550"/>
-<path d="M-44 6 L-60 -6 L-56 6 L-62 16 Z" fill="#2a2550"/>
-<path d="M8 8 C10 16 6 20 0 22 C2 16 2 12 0 10 Z" fill="#2a2550"/>
+<g transform="translate(112 150) rotate(-20)">
+<path d="M-50 -1 C-57 -9 -64 -14 -72 -15 C-67 -8 -64 -3 -61 0 C-64 3 -67 8 -72 15 C-64 14 -57 9 -50 1 Z" fill="#2a2550"/>
+<path d="M8 -18 C4 -27 -4 -33 -14 -35 C-12 -27 -12 -20 -18 -15 Z" fill="#2a2550"/>
+<path d="M60 0 C55 -2 51 -4 46 -6 C40 -15 26 -20 6 -20 C-16 -20 -36 -10 -52 -3 L-52 2 C-34 7 -12 14 8 13 C28 12 42 7 49 3 C53 1 57 0 60 0 Z" fill="#2a2550"/>
+<path d="M49 3 C42 7 28 12 8 13 C-12 14 -34 7 -50 2 C-30 5 -10 9 8 8 C26 7 40 5 49 3 Z" fill="#3b3270"/>
+<path d="M30 9 C26 16 19 21 11 23 C13 17 16 12 19 10 Z" fill="#2a2550"/>
+<path d="M46 -6 C40 -15 26 -20 6 -20 C-16 -20 -36 -10 -52 -3" stroke="#ffb070" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<circle cx="40" cy="-6" r="1.5" fill="#ffe08a"/>
 </g>
-<path d="M44 214 q10 -8 20 0 M138 206 q8 -6 16 0" stroke="#ffe08a" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".8"/>
-<g fill="#ffe08a" opacity=".7"><circle cx="58" cy="200" r="2"/><circle cx="66" cy="194" r="1.6"/><circle cx="140" cy="196" r="1.8"/></g>
+<path d="M22 187 q11 -7 22 0 M44 189 q13 -8 26 0" stroke="#ffe08a" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".8"/>
+<g fill="#ffe08a" opacity=".75"><circle cx="30" cy="172" r="2.2"/><circle cx="38" cy="165" r="1.6"/><circle cx="56" cy="170" r="1.8"/><circle cx="24" cy="166" r="1.3"/></g>
 <path d="M40 70 q8 -6 16 0 q8 -6 16 0 M300 52 q6 -5 12 0 q6 -5 12 0" stroke="#2a2550" stroke-width="3" fill="none" stroke-linecap="round"/>
 </svg>
 <p><small>Hinweis 2 von 3</small>Es ist Abend, und die Sonne steht schon tief über dem Atlantik.</p>
@@ -118,19 +121,20 @@ button[disabled]{opacity:.35;cursor:default}
 <path d="M318 300 C308 256 330 226 322 184 C336 222 328 258 340 300 Z"/>
 <path d="M352 300 C346 266 362 242 356 210 C370 240 364 268 372 300 Z" opacity=".8"/>
 </g>
-<g transform="translate(200 238) rotate(-6)">
-<path d="M-46 0 C-30 -16 18 -18 40 -6 C48 -2 50 4 44 8 C24 18 -26 16 -46 4 Z" fill="#14181f"/>
-<path d="M-40 4 C-20 14 20 14 40 6 C30 10 -10 12 -40 4 Z" fill="#f4f1ea"/>
-<path d="M-38 2 C-20 -2 14 -2 34 4 C14 12 -20 12 -38 6 Z" fill="#f4f1ea"/>
-<path d="M-10 0 C-8 6 -6 10 -2 12 L2 12 C0 8 -2 4 -4 0 Z" fill="#14181f"/>
-<path d="M30 -8 C38 -6 44 -4 46 0 C42 0 38 -2 34 -2 Z" fill="#f4f1ea"/>
-<path d="M44 0 L58 2 L44 5 Z" fill="#2b2f36"/>
-<circle cx="38" cy="-3" r="1.8" fill="#f4f1ea"/>
-<path d="M30 -6 C34 -10 40 -8 42 -6" stroke="#e98b8b" stroke-width="1.6" fill="none"/>
-<path d="M-2 -6 C-12 -20 -26 -24 -34 -22 C-24 -14 -16 -6 -10 -2 Z" fill="#14181f"/>
-<path d="M-46 2 L-58 -2 L-56 6 Z M-44 6 L-54 12 L-46 10 Z" fill="#d98a5c"/>
+<g transform="translate(200 236) rotate(-8) scale(1.15)">
+<path d="M-44 -1 L-53 -3 L-47 2 Z" fill="#14181f"/>
+<path d="M-42 3 L-54 6 L-44 7 Z" fill="#d98a5c"/>
+<path d="M44 0 C38 -2 34 -4 30 -6 C24 -12 10 -14 -6 -12 C-24 -10 -38 -4 -46 0 C-38 5 -22 10 -4 11 C12 12 26 8 34 4 C38 2 41 1 44 0 Z" fill="#f4f1ea"/>
+<path d="M37 -3 C31 -11 12 -14 -6 -12 C-24 -10 -38 -4 -46 0 C-30 2 -12 2 4 1 C16 0 28 2 37 1 Z" fill="#14181f"/>
+<path d="M37 -3 C34 -9 26 -12 18 -11 C17 -6 19 0 23 4 C29 4 34 2 37 1 Z" fill="#14181f"/>
+<path d="M29 -10 C23 -12 17 -9 16 -4 C17 0 19 3 22 6 C20 1 20 -4 23 -7 C25 -9 27 -9 29 -10 Z" fill="#f4f1ea"/>
+<path d="M13 1 C11 4 11 7 13 10 L10 10.5 C8 7 8 4 10 1 Z" fill="#14181f"/>
+<path d="M8 6 C2 12 -6 17 -16 20 C-10 14 -3 9 1 5 Z" fill="#14181f"/>
+<path d="M37 -2 L49 0 L37 2 Z" fill="#2b2f36"/>
+<circle cx="32" cy="-4" r="2.3" fill="#e98b8b"/><circle cx="32.4" cy="-4" r="1" fill="#14181f"/>
 </g>
-<g fill="#ffffff" opacity=".5"><circle cx="262" cy="226" r="2.4"/><circle cx="270" cy="216" r="1.8"/><circle cx="276" cy="206" r="1.4"/></g>
+<g fill="#ffffff" opacity=".5"><circle cx="140" cy="244" r="2.4"/><circle cx="130" cy="240" r="1.8"/><circle cx="122" cy="246" r="1.4"/><circle cx="114" cy="242" r="1.1"/></g>
+<g transform="translate(0 -14)">
 <path d="M70 128 C120 120 280 120 340 128 C320 170 120 172 70 128 Z" fill="url(#g3)" stroke="#ffffff" stroke-width="3"/>
 <path d="M95 132 C150 150 270 150 318 132" stroke="#ffffffa0" stroke-width="2" fill="none"/>
 <g fill="#16324a">
@@ -139,6 +143,8 @@ button[disabled]{opacity:.35;cursor:default}
 </g>
 <path d="M126 70 L198 128 M268 66 L214 132" stroke="#16324a" stroke-width="4" stroke-linecap="round"/>
 <path d="M120 64 l12 10 -6 4 Z M262 60 l12 10 -6 4 Z M192 124 l12 10 -6 4 Z" fill="#ff7a45"/>
+</g>
+<path d="M72 121 q20 -4 40 0 q20 4 40 0 q20 -4 40 0 q20 4 40 0 q20 -4 40 0 q20 4 40 0 q20 -4 46 0" stroke="#bfefff" stroke-width="2" fill="none" opacity=".55"/>
 <path d="M30 124 h40 M330 124 h50" stroke="#ffffff70" stroke-width="3" stroke-linecap="round"/>
 </svg>
 <p><small>Hinweis 3 von 3</small>Wir paddeln zu zweit, in einem Boot mit durchsichtigem Boden. Unter uns: Seetang und mit etwas Glück Pinguine.</p>
@@ -173,12 +179,13 @@ button[disabled]{opacity:.35;cursor:default}
 const deck=document.getElementById('deck'),cards=[...deck.children],dots=[...document.querySelectorAll('#dots i')],prev=document.getElementById('prev'),next=document.getElementById('next');
 let i=0;
 const show=n=>{i=Math.max(0,Math.min(cards.length-1,n));deck.scrollTo({left:cards[i].offsetLeft-deck.offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
-const sync=()=>{i=Math.max(0,Math.min(cards.length-1,Math.round(deck.scrollLeft/(cards[1].offsetLeft-cards[0].offsetLeft))));dots.forEach((d,k)=>d.classList.toggle('on',k===i));prev.disabled=i===0;next.textContent=i===cards.length-1?'Von vorn':i===cards.length-2?'Aufdecken':'Weiter'};
+const fit=()=>{deck.style.height=cards[i].offsetHeight+'px'};
+const sync=()=>{i=Math.max(0,Math.min(cards.length-1,Math.round(deck.scrollLeft/(cards[1].offsetLeft-cards[0].offsetLeft))));dots.forEach((d,k)=>d.classList.toggle('on',k===i));prev.disabled=i===0;fit();next.textContent=i===cards.length-1?'Von vorn':i===cards.length-2?'Aufdecken':'Weiter'};
 deck.addEventListener('scroll',()=>requestAnimationFrame(sync),{passive:true});
 prev.addEventListener('click',()=>show(i-1));
 next.addEventListener('click',()=>show(i===cards.length-1?0:i+1));
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
-const ro=new ResizeObserver(()=>{deck.scrollLeft=cards[i].offsetLeft-deck.offsetLeft});ro.observe(deck);
+const ro=new ResizeObserver(()=>{deck.scrollLeft=cards[i].offsetLeft-deck.offsetLeft;fit()});ro.observe(deck);cards.forEach(c=>ro.observe(c));
 sync();
 }
 </script>
