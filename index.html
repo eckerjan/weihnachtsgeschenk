@@ -18,7 +18,7 @@ h1{font-size:clamp(34px,8vw,52px);line-height:1.05;font-weight:800;margin:8px 0 
 .lead{color:var(--soft);margin:4px 0 18px;font-size:clamp(18px,4.6vw,21px)}
 .deck{display:flex;align-items:start;overflow-y:hidden;transition:height .25s;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none;border-radius:22px}
 .deck::-webkit-scrollbar{display:none}
-.card{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-rows:auto auto;background:var(--deep);border-radius:22px;overflow:hidden}
+.card{flex:0 0 100%;align-content:start;scroll-snap-align:start;display:grid;grid-template-rows:auto auto;background:var(--deep);border-radius:22px;overflow:hidden}
 .card svg{display:block;width:100%;height:auto;aspect-ratio:4/3}
 .card p{margin:0;padding:18px 20px 22px;font-size:clamp(18px,4.6vw,22px);line-height:1.35;font-weight:600}
 .card small{display:block;font-weight:400;font-size:15px;color:var(--soft);margin-bottom:4px}
@@ -141,8 +141,9 @@ button[disabled]{opacity:.35;cursor:default}
 <circle cx="160" cy="86" r="11"/><path d="M146 126 L148 100 Q160 92 172 100 L174 126 Z"/>
 <circle cx="242" cy="84" r="11"/><path d="M228 126 L230 98 Q242 90 254 98 L256 126 Z"/>
 </g>
-<path d="M126 70 L198 128 M268 66 L214 132" stroke="#16324a" stroke-width="4" stroke-linecap="round"/>
-<path d="M120 64 l12 10 -6 4 Z M262 60 l12 10 -6 4 Z M192 124 l12 10 -6 4 Z" fill="#ff7a45"/>
+<path d="M116 88 L206 132" stroke="#16324a" stroke-width="3" stroke-linecap="round"/><ellipse cx="116" cy="88" rx="10" ry="4" transform="rotate(26.1 116 88)" fill="#ff7a45"/><ellipse cx="206" cy="132" rx="10" ry="4" transform="rotate(26.1 206 132)" fill="#ff7a45"/><circle cx="148.4" cy="103.8" r="4" fill="#16324a"/><circle cx="171.8" cy="115.3" r="4" fill="#16324a"/>
+<path d="M198 86 L288 130" stroke="#16324a" stroke-width="3" stroke-linecap="round"/><ellipse cx="198" cy="86" rx="10" ry="4" transform="rotate(26.1 198 86)" fill="#ff7a45"/><ellipse cx="288" cy="130" rx="10" ry="4" transform="rotate(26.1 288 130)" fill="#ff7a45"/><circle cx="230.4" cy="101.8" r="4" fill="#16324a"/><circle cx="253.8" cy="113.3" r="4" fill="#16324a"/>
+
 </g>
 <path d="M72 121 q20 -4 40 0 q20 4 40 0 q20 -4 40 0 q20 4 40 0 q20 -4 40 0 q20 4 40 0 q20 -4 46 0" stroke="#bfefff" stroke-width="2" fill="none" opacity=".55"/>
 <path d="M30 124 h40 M330 124 h50" stroke="#ffffff70" stroke-width="3" stroke-linecap="round"/>
@@ -180,13 +181,14 @@ const deck=document.getElementById('deck'),cards=[...deck.children],dots=[...doc
 let i=0;
 const show=n=>{i=Math.max(0,Math.min(cards.length-1,n));deck.scrollTo({left:cards[i].offsetLeft-deck.offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
 const fit=()=>{deck.style.height=cards[i].offsetHeight+'px'};
+const hints=cards.slice(0,-1),eq=()=>{hints.forEach(c=>c.style.minHeight='');const m=Math.max(...hints.map(c=>c.offsetHeight));hints.forEach(c=>c.style.minHeight=m+'px');fit()};
 const sync=()=>{i=Math.max(0,Math.min(cards.length-1,Math.round(deck.scrollLeft/(cards[1].offsetLeft-cards[0].offsetLeft))));dots.forEach((d,k)=>d.classList.toggle('on',k===i));prev.disabled=i===0;fit();next.textContent=i===cards.length-1?'Von vorn':i===cards.length-2?'Aufdecken':'Weiter'};
 deck.addEventListener('scroll',()=>requestAnimationFrame(sync),{passive:true});
 prev.addEventListener('click',()=>show(i-1));
 next.addEventListener('click',()=>show(i===cards.length-1?0:i+1));
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
-const ro=new ResizeObserver(()=>{deck.scrollLeft=cards[i].offsetLeft-deck.offsetLeft;fit()});ro.observe(deck);cards.forEach(c=>ro.observe(c));
-sync();
+const ro=new ResizeObserver(()=>{deck.scrollLeft=cards[i].offsetLeft-deck.offsetLeft;eq()});ro.observe(deck);addEventListener('resize',eq);document.fonts&&document.fonts.ready.then(eq);
+eq();sync();
 }
 </script>
 </body>
