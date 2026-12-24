@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ein Geschenk für dich</title>
-<meta name="claude:search" content="Eine persönliche Weihnachtsüberraschung als Bildergeschichte: drei gezeichnete Hinweise, die man nacheinander durchblättert, bis das Geschenk aufgedeckt wird. Abendrote Küste, Berg, Meer und ein durchsichtiges Kajak. Wie eine digitale Geschenkkarte oder ein Rätsel-Gutschein.">
+<meta name="claude:search" content="Eine persönliche Überraschung als Bildergeschichte: drei gezeichnete Hinweise, die man nacheinander durchblättert, bis das Geschenk aufgedeckt wird. Abendrote Küste, Berg, Meer und ein durchsichtiges Kajak. Wie eine digitale Geschenkkarte oder ein Rätsel-Gutschein.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -15,7 +15,7 @@ html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 main{min-height:100%;display:grid;grid-template-rows:auto 1fr auto;max-width:720px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom))}
 h1{font-size:clamp(34px,8vw,52px);line-height:1.05;font-weight:800;margin:8px 0 6px}
-.lead{color:var(--soft);margin:0 0 18px}
+.lead{color:var(--soft);margin:4px 0 18px;font-size:clamp(18px,4.6vw,21px)}
 .deck{display:flex;align-items:start;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none;border-radius:22px}
 .deck::-webkit-scrollbar{display:none}
 .card{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-rows:auto auto;background:var(--deep);border-radius:22px;overflow:hidden}
@@ -42,7 +42,6 @@ button[disabled]{opacity:.35;cursor:default}
 <body>
 <main>
 <header>
-<h1>Frohe Weihnachten, Anika!</h1>
 <p class="lead">Dein Geschenk verrät sich in drei Bildern. Blättere weiter, bis du es errätst.</p>
 </header>
 
@@ -78,7 +77,7 @@ button[disabled]{opacity:.35;cursor:default}
 </article>
 
 <article class="card">
-<svg viewBox="0 0 400 300" role="img" aria-label="Die Sonne geht im Atlantik unter, ihr Licht spiegelt sich im Wasser">
+<svg viewBox="0 0 400 300" role="img" aria-label="Die Sonne geht im Atlantik unter, ein Delfin springt aus dem Wasser">
 <defs>
 <linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b3a7a"/><stop offset=".55" stop-color="#ff7a45"/><stop offset="1" stop-color="#ffc65c"/></linearGradient>
 <linearGradient id="w2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8566a"/><stop offset="1" stop-color="#2a2550"/></linearGradient>
@@ -89,13 +88,21 @@ button[disabled]{opacity:.35;cursor:default}
 <g fill="#ffe08a" opacity=".85">
 <rect x="150" y="192" width="100" height="5" rx="2.5"/><rect x="165" y="206" width="70" height="5" rx="2.5"/><rect x="178" y="221" width="44" height="4" rx="2"/><rect x="186" y="238" width="28" height="4" rx="2"/><rect x="192" y="256" width="16" height="3" rx="1.5"/>
 </g>
+<g transform="translate(96 196) rotate(-28)">
+<path d="M-44 6 C-30 -16 10 -22 34 -10 C42 -6 48 -2 54 -2 C48 2 42 4 36 6 C14 14 -20 16 -44 6 Z" fill="#2a2550"/>
+<path d="M-6 -16 C-2 -28 6 -32 12 -30 C6 -24 4 -18 4 -14 Z" fill="#2a2550"/>
+<path d="M-44 6 L-60 -6 L-56 6 L-62 16 Z" fill="#2a2550"/>
+<path d="M8 8 C10 16 6 20 0 22 C2 16 2 12 0 10 Z" fill="#2a2550"/>
+</g>
+<path d="M44 214 q10 -8 20 0 M138 206 q8 -6 16 0" stroke="#ffe08a" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".8"/>
+<g fill="#ffe08a" opacity=".7"><circle cx="58" cy="200" r="2"/><circle cx="66" cy="194" r="1.6"/><circle cx="140" cy="196" r="1.8"/></g>
 <path d="M40 70 q8 -6 16 0 q8 -6 16 0 M300 52 q6 -5 12 0 q6 -5 12 0" stroke="#2a2550" stroke-width="3" fill="none" stroke-linecap="round"/>
 </svg>
 <p><small>Hinweis 2 von 3</small>Es ist Abend, und die Sonne steht schon tief über dem Atlantik.</p>
 </article>
 
 <article class="card">
-<svg viewBox="0 0 400 300" role="img" aria-label="Zwei Menschen paddeln in einem durchsichtigen Kajak, unter ihnen schwimmt eine Robbe zwischen Seetang">
+<svg viewBox="0 0 400 300" role="img" aria-label="Zwei Menschen paddeln in einem durchsichtigen Kajak, unter ihnen schwimmt ein Pinguin zwischen Seetang">
 <defs>
 <linearGradient id="s3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a5a"/><stop offset="1" stop-color="#ffd08a"/></linearGradient>
 <linearGradient id="w3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b8fb0"/><stop offset="1" stop-color="#0a3049"/></linearGradient>
@@ -109,14 +116,19 @@ button[disabled]{opacity:.35;cursor:default}
 <path d="M318 300 C308 256 330 226 322 184 C336 222 328 258 340 300 Z"/>
 <path d="M352 300 C346 266 362 242 356 210 C370 240 364 268 372 300 Z" opacity=".8"/>
 </g>
-<g transform="translate(200 236) rotate(-8)">
-<path d="M-62 0 C-40 -18 20 -20 46 -8 C58 -4 66 2 64 8 C60 14 48 14 36 10 C10 16 -30 16 -62 6 Z" fill="#5a4636"/>
-<path d="M-62 0 C-40 -18 20 -20 46 -8 C30 -10 -20 -8 -62 3 Z" fill="#7a6250"/>
-<path d="M-60 2 L-84 -10 L-80 4 L-86 14 Z" fill="#4a3a2c"/>
-<path d="M2 8 C6 20 -2 28 -14 30 C-8 22 -8 14 -6 10 Z" fill="#4a3a2c"/>
-<circle cx="54" cy="-2" r="2.2" fill="#1a120c"/>
-<path d="M62 4 l10 -2 M62 6 l10 2" stroke="#d9c8b0" stroke-width="1"/>
+<g transform="translate(200 238) rotate(-6)">
+<path d="M-46 0 C-30 -16 18 -18 40 -6 C48 -2 50 4 44 8 C24 18 -26 16 -46 4 Z" fill="#14181f"/>
+<path d="M-40 4 C-20 14 20 14 40 6 C30 10 -10 12 -40 4 Z" fill="#f4f1ea"/>
+<path d="M-38 2 C-20 -2 14 -2 34 4 C14 12 -20 12 -38 6 Z" fill="#f4f1ea"/>
+<path d="M-10 0 C-8 6 -6 10 -2 12 L2 12 C0 8 -2 4 -4 0 Z" fill="#14181f"/>
+<path d="M30 -8 C38 -6 44 -4 46 0 C42 0 38 -2 34 -2 Z" fill="#f4f1ea"/>
+<path d="M44 0 L58 2 L44 5 Z" fill="#2b2f36"/>
+<circle cx="38" cy="-3" r="1.8" fill="#f4f1ea"/>
+<path d="M30 -6 C34 -10 40 -8 42 -6" stroke="#e98b8b" stroke-width="1.6" fill="none"/>
+<path d="M-2 -6 C-12 -20 -26 -24 -34 -22 C-24 -14 -16 -6 -10 -2 Z" fill="#14181f"/>
+<path d="M-46 2 L-58 -2 L-56 6 Z M-44 6 L-54 12 L-46 10 Z" fill="#d98a5c"/>
 </g>
+<g fill="#ffffff" opacity=".5"><circle cx="262" cy="226" r="2.4"/><circle cx="270" cy="216" r="1.8"/><circle cx="276" cy="206" r="1.4"/></g>
 <path d="M70 128 C120 120 280 120 340 128 C320 170 120 172 70 128 Z" fill="url(#g3)" stroke="#ffffff" stroke-width="3"/>
 <path d="M95 132 C150 150 270 150 318 132" stroke="#ffffffa0" stroke-width="2" fill="none"/>
 <g fill="#16324a">
@@ -127,7 +139,7 @@ button[disabled]{opacity:.35;cursor:default}
 <path d="M120 64 l12 10 -6 4 Z M262 60 l12 10 -6 4 Z M192 124 l12 10 -6 4 Z" fill="#ff7a45"/>
 <path d="M30 124 h40 M330 124 h50" stroke="#ffffff70" stroke-width="3" stroke-linecap="round"/>
 </svg>
-<p><small>Hinweis 3 von 3</small>Wir paddeln zu zweit, in einem Boot mit durchsichtigem Boden. Unter uns: Seetang und mit etwas Glück Robben.</p>
+<p><small>Hinweis 3 von 3</small>Wir paddeln zu zweit, in einem Boot mit durchsichtigem Boden. Unter uns: Seetang und mit etwas Glück Pinguine.</p>
 </article>
 
 <article class="card" id="reveal">
@@ -152,7 +164,6 @@ button[disabled]{opacity:.35;cursor:default}
 </nav>
 </section>
 
-<p class="from">Frohe Weihnachten, von Jan</p>
 </main>
 <script>
 {
