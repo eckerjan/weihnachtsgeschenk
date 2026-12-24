@@ -16,20 +16,21 @@ body{background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans
 main{max-width:720px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom))}
 h1{font-size:clamp(34px,8vw,52px);line-height:1.05;font-weight:800;margin:8px 0 6px}
 .lead{color:var(--soft);margin:4px 0 18px;font-size:clamp(18px,4.6vw,21px)}
-.deck{display:flex;align-items:start;overflow-y:hidden;transition:height .25s;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none;border-radius:22px}
+.deck{display:flex;align-items:start;overflow-y:hidden;transition:height .35s ease;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none;border-radius:22px}
 .deck::-webkit-scrollbar{display:none}
 .card{flex:0 0 100%;align-content:start;scroll-snap-align:start;display:grid;grid-template-rows:auto auto;background:var(--deep);border-radius:22px;overflow:hidden}
 .card svg{display:block;width:100%;height:auto;aspect-ratio:4/3}
 .card p{margin:0;padding:18px 20px 22px;font-size:clamp(18px,4.6vw,22px);line-height:1.35;font-weight:600}
 .card small{display:block;font-weight:400;font-size:15px;color:var(--soft);margin-bottom:4px}
 nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
-button{font:inherit;font-weight:800;border:0;border-radius:999px;min-height:48px;padding:0 22px;cursor:pointer;color:var(--deep);background:var(--gold)}
+button{font:inherit;font-weight:800;border:0;border-radius:999px;min-height:48px;padding:0 22px;cursor:pointer;color:var(--deep);background:var(--gold);transition:opacity .3s ease,background-color .3s ease,transform .15s ease}
+button:active{transform:scale(.97)}
 button.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px #ffffff40}
 button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 button[disabled]{opacity:.35;cursor:default}
 .dots{display:flex;gap:8px}
-.dots i{width:9px;height:9px;border-radius:50%;background:#ffffff40}
-.dots i.on{background:var(--gold)}
+.dots i{width:9px;height:9px;border-radius:9px;background:#ffffff40;transition:width .35s ease,background-color .35s ease}
+.dots i.on{width:24px;background:var(--gold)}
 .ticket{background:linear-gradient(160deg,var(--sun),#e2475b);color:#fff;border-radius:22px;padding:24px 22px;position:relative}
 .ticket h2{font-size:clamp(30px,7vw,44px);line-height:1.05;margin:4px 0 14px}
 .ticket dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:17px}
@@ -103,7 +104,7 @@ button[disabled]{opacity:.35;cursor:default}
 <g fill="#ffe08a" opacity=".75"><circle cx="30" cy="172" r="2.2"/><circle cx="38" cy="165" r="1.6"/><circle cx="56" cy="170" r="1.8"/><circle cx="24" cy="166" r="1.3"/></g>
 <path d="M40 70 q8 -6 16 0 q8 -6 16 0 M300 52 q6 -5 12 0 q6 -5 12 0" stroke="#2a2550" stroke-width="3" fill="none" stroke-linecap="round"/>
 </svg>
-<p><small>Hinweis 2 von 3</small>Es ist Abend, und die Sonne steht schon tief über dem Atlantik.</p>
+<p><small>Hinweis 2 von 3</small>Es ist Abend, die Sonne steht schon tief über dem Atlantik, und ein Delfin springt aus dem Wasser.</p>
 </article>
 
 <article class="card">
@@ -178,17 +179,22 @@ button[disabled]{opacity:.35;cursor:default}
 <script>
 {
 const deck=document.getElementById('deck'),cards=[...deck.children],dots=[...document.querySelectorAll('#dots i')],prev=document.getElementById('prev'),next=document.getElementById('next');
-let i=0;
-const show=n=>{i=Math.max(0,Math.min(cards.length-1,n));deck.scrollTo({left:cards[i].offsetLeft-deck.offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+const hints=cards.slice(0,-1),last=cards.length-1,calm=matchMedia('(prefers-reduced-motion: reduce)');
+let i=0,target=null,timer=0,lastW=0;
+const pos=k=>cards[k].offsetLeft-deck.offsetLeft;
 const fit=()=>{deck.style.height=cards[i].offsetHeight+'px'};
-const hints=cards.slice(0,-1),eq=()=>{hints.forEach(c=>c.style.minHeight='');const m=Math.max(...hints.map(c=>c.offsetHeight));hints.forEach(c=>c.style.minHeight=m+'px');fit()};
-const sync=()=>{i=Math.max(0,Math.min(cards.length-1,Math.round(deck.scrollLeft/(cards[1].offsetLeft-cards[0].offsetLeft))));dots.forEach((d,k)=>d.classList.toggle('on',k===i));prev.disabled=i===0;fit();next.textContent=i===cards.length-1?'Von vorn':i===cards.length-2?'Aufdecken':'Weiter'};
-deck.addEventListener('scroll',()=>requestAnimationFrame(sync),{passive:true});
+const ui=()=>{dots.forEach((d,k)=>d.classList.toggle('on',k===i));prev.disabled=i===0;next.textContent=i===last?'Von vorn':i===last-1?'Aufdecken':'Weiter';fit()};
+const eq=()=>{hints.forEach(c=>c.style.minHeight='');const m=Math.max(...hints.map(c=>c.offsetHeight));hints.forEach(c=>c.style.minHeight=m+'px');fit()};
+const done=()=>{target=null;clearTimeout(timer)};
+const show=n=>{i=Math.max(0,Math.min(last,n));target=i;ui();deck.scrollTo({left:pos(i),behavior:calm.matches?'auto':'smooth'});clearTimeout(timer);timer=setTimeout(done,1200)};
+const onScroll=()=>{if(target!==null){if(Math.abs(deck.scrollLeft-pos(target))<2)done();return}const k=Math.max(0,Math.min(last,Math.round(deck.scrollLeft/(pos(1)-pos(0)))));if(k!==i){i=k;ui()}};
+deck.addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});
 prev.addEventListener('click',()=>show(i-1));
-next.addEventListener('click',()=>show(i===cards.length-1?0:i+1));
+next.addEventListener('click',()=>show(i===last?0:i+1));
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
-const ro=new ResizeObserver(()=>{deck.scrollLeft=cards[i].offsetLeft-deck.offsetLeft;eq()});ro.observe(deck);addEventListener('resize',eq);document.fonts&&document.fonts.ready.then(eq);
-eq();sync();
+const ro=new ResizeObserver(()=>{const w=deck.clientWidth;if(w===lastW)return;lastW=w;deck.scrollLeft=pos(i);eq()});ro.observe(deck);
+document.fonts&&document.fonts.ready.then(eq);
+eq();ui();
 }
 </script>
 </body>
