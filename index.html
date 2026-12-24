@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ein Geschenk für dich</title>
+<meta name="claude:search" content="Eine persönliche Weihnachtsüberraschung als Bildergeschichte: drei gezeichnete Hinweise, die man nacheinander durchblättert, bis das Geschenk aufgedeckt wird. Abendrote Küste, Berg, Meer und ein durchsichtiges Kajak. Wie eine digitale Geschenkkarte oder ein Rätsel-Gutschein.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d2a3f;--deep:#081c2b;--ink:#fff6ec;--soft:#f4d9c2;--sun:#ff7a45;--gold:#ffc65c;--sea:#1d6f8f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+main{min-height:100%;display:grid;grid-template-rows:auto 1fr auto;max-width:720px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom))}
+h1{font-size:clamp(34px,8vw,52px);line-height:1.05;font-weight:800;margin:8px 0 6px}
+.lead{color:var(--soft);margin:0 0 18px}
+.deck{display:flex;align-items:start;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none;border-radius:22px}
+.deck::-webkit-scrollbar{display:none}
+.card{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-rows:auto auto;background:var(--deep);border-radius:22px;overflow:hidden}
+.card svg{display:block;width:100%;height:auto;aspect-ratio:4/3}
+.card p{margin:0;padding:18px 20px 22px;font-size:clamp(18px,4.6vw,22px);line-height:1.35;font-weight:600}
+.card small{display:block;font-weight:400;font-size:15px;color:var(--soft);margin-bottom:4px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+button{font:inherit;font-weight:800;border:0;border-radius:999px;min-height:48px;padding:0 22px;cursor:pointer;color:var(--deep);background:var(--gold)}
+button.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px #ffffff40}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+button[disabled]{opacity:.35;cursor:default}
+.dots{display:flex;gap:8px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#ffffff40}
+.dots i.on{background:var(--gold)}
+.ticket{background:linear-gradient(160deg,var(--sun),#e2475b);color:#fff;border-radius:22px;padding:24px 22px;position:relative}
+.ticket h2{font-size:clamp(30px,7vw,44px);line-height:1.05;margin:4px 0 14px}
+.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:17px}
+.ticket dt{opacity:.85}.ticket dd{margin:0;font-weight:600}
+.ticket a{color:#fff;font-weight:800}.ticket .note{margin:18px 0 0;font-size:16px;border-top:2px dashed #ffffff80;padding-top:14px}
+.from{margin:22px 0 0;color:var(--soft);text-align:center}
+@media(prefers-reduced-motion:no-preference){.deck{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Frohe Weihnachten, Anika!</h1>
+<p class="lead">Dein Geschenk verrät sich in drei Bildern. Blättere weiter, bis du es errätst.</p>
+</header>
+
+<section>
+<div class="deck" id="deck" tabindex="0" aria-label="Hinweise">
+
+<article class="card">
+<svg viewBox="0 0 400 300" role="img" aria-label="Kapstadt: Tafelberg und Lion's Head, davor an der Küste ein rot-weiß gestreifter Leuchtturm, vorn das Meer">
+<defs>
+<linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6f9c"/><stop offset="1" stop-color="#f6b58a"/></linearGradient>
+<linearGradient id="w1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a7aa0"/><stop offset="1" stop-color="#0d3c58"/></linearGradient>
+</defs>
+<rect width="400" height="300" fill="url(#s1)"/>
+<path d="M40 190 L70 120 L250 112 L268 128 L290 190 Z" fill="#7d8fa8"/>
+<path d="M70 120 L250 112 L252 118 L72 126 Z" fill="#a9b6c8"/>
+<path d="M250 190 C270 150 285 110 305 92 C318 84 328 96 336 120 C346 150 360 175 380 190 Z" fill="#56677f"/>
+<path d="M305 92 C318 84 328 96 336 120 L322 112 Z" fill="#7a8aa1"/>
+<path d="M0 198 C60 182 140 186 200 194 C260 184 330 182 400 194 L400 214 L0 214 Z" fill="#3e4c5f"/>
+<path d="M0 206 C90 200 200 204 400 204 L400 216 L0 216 Z" fill="#6f8f5e"/>
+<rect y="214" width="400" height="5" fill="#c9c2b4"/>
+<rect y="219" width="400" height="81" fill="url(#w1)"/>
+<path d="M20 240 h60 M120 256 h80 M240 244 h50 M300 268 h70 M60 282 h90" stroke="#ffffff30" stroke-width="3" stroke-linecap="round"/>
+<defs><clipPath id="lt"><path d="M66 212 L68 158 L88 158 L90 212 Z"/></clipPath></defs>
+<path d="M66 212 L68 158 L88 158 L90 212 Z" fill="#fff"/>
+<g clip-path="url(#lt)" fill="#d7333f"><path d="M60 178 L96 160 L96 170 L60 188 Z"/><path d="M60 202 L96 184 L96 194 L60 212 Z"/></g>
+<path d="M88 158 L90 212 L84 212 L83 158 Z" fill="#00000018"/>
+<rect x="66" y="152" width="24" height="6" fill="#f2f2f2"/>
+<rect x="70" y="140" width="16" height="12" fill="#2b2f36"/>
+<path d="M68 140 L78 132 L88 140 Z" fill="#d7333f"/>
+<path d="M60 212 L96 212 L96 216 L60 216 Z" fill="#8c8577"/>
+</svg>
+<p><small>Hinweis 1 von 3</small>Wir sind in Kapstadt, an der Küste von Mouille Point. Hinter dem rot-weißen Leuchtturm ragen Lion's Head und der Tafelberg auf.</p>
+</article>
+
+<article class="card">
+<svg viewBox="0 0 400 300" role="img" aria-label="Die Sonne geht im Atlantik unter, ihr Licht spiegelt sich im Wasser">
+<defs>
+<linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b3a7a"/><stop offset=".55" stop-color="#ff7a45"/><stop offset="1" stop-color="#ffc65c"/></linearGradient>
+<linearGradient id="w2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8566a"/><stop offset="1" stop-color="#2a2550"/></linearGradient>
+</defs>
+<rect width="400" height="300" fill="url(#s2)"/>
+<circle cx="200" cy="182" r="58" fill="#ffe08a"/>
+<rect y="180" width="400" height="120" fill="url(#w2)"/>
+<g fill="#ffe08a" opacity=".85">
+<rect x="150" y="192" width="100" height="5" rx="2.5"/><rect x="165" y="206" width="70" height="5" rx="2.5"/><rect x="178" y="221" width="44" height="4" rx="2"/><rect x="186" y="238" width="28" height="4" rx="2"/><rect x="192" y="256" width="16" height="3" rx="1.5"/>
+</g>
+<path d="M40 70 q8 -6 16 0 q8 -6 16 0 M300 52 q6 -5 12 0 q6 -5 12 0" stroke="#2a2550" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>
+<p><small>Hinweis 2 von 3</small>Es ist Abend, und die Sonne steht schon tief über dem Atlantik.</p>
+</article>
+
+<article class="card">
+<svg viewBox="0 0 400 300" role="img" aria-label="Zwei Menschen paddeln in einem durchsichtigen Kajak, unter ihnen schwimmt eine Robbe zwischen Seetang">
+<defs>
+<linearGradient id="s3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a5a"/><stop offset="1" stop-color="#ffd08a"/></linearGradient>
+<linearGradient id="w3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b8fb0"/><stop offset="1" stop-color="#0a3049"/></linearGradient>
+<linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#bfefff" stop-opacity=".18"/></linearGradient>
+</defs>
+<rect width="400" height="300" fill="url(#s3)"/>
+<rect y="120" width="400" height="180" fill="url(#w3)"/>
+<g fill="#2e7d5b" opacity=".85">
+<path d="M40 300 C30 250 52 220 44 170 C58 210 50 250 62 300 Z"/>
+<path d="M72 300 C66 262 84 236 78 196 C92 232 86 262 94 300 Z" opacity=".8"/>
+<path d="M318 300 C308 256 330 226 322 184 C336 222 328 258 340 300 Z"/>
+<path d="M352 300 C346 266 362 242 356 210 C370 240 364 268 372 300 Z" opacity=".8"/>
+</g>
+<g transform="translate(200 236) rotate(-8)">
+<path d="M-62 0 C-40 -18 20 -20 46 -8 C58 -4 66 2 64 8 C60 14 48 14 36 10 C10 16 -30 16 -62 6 Z" fill="#5a4636"/>
+<path d="M-62 0 C-40 -18 20 -20 46 -8 C30 -10 -20 -8 -62 3 Z" fill="#7a6250"/>
+<path d="M-60 2 L-84 -10 L-80 4 L-86 14 Z" fill="#4a3a2c"/>
+<path d="M2 8 C6 20 -2 28 -14 30 C-8 22 -8 14 -6 10 Z" fill="#4a3a2c"/>
+<circle cx="54" cy="-2" r="2.2" fill="#1a120c"/>
+<path d="M62 4 l10 -2 M62 6 l10 2" stroke="#d9c8b0" stroke-width="1"/>
+</g>
+<path d="M70 128 C120 120 280 120 340 128 C320 170 120 172 70 128 Z" fill="url(#g3)" stroke="#ffffff" stroke-width="3"/>
+<path d="M95 132 C150 150 270 150 318 132" stroke="#ffffffa0" stroke-width="2" fill="none"/>
+<g fill="#16324a">
+<circle cx="160" cy="86" r="11"/><path d="M146 126 L148 100 Q160 92 172 100 L174 126 Z"/>
+<circle cx="242" cy="84" r="11"/><path d="M228 126 L230 98 Q242 90 254 98 L256 126 Z"/>
+</g>
+<path d="M126 70 L198 128 M268 66 L214 132" stroke="#16324a" stroke-width="4" stroke-linecap="round"/>
+<path d="M120 64 l12 10 -6 4 Z M262 60 l12 10 -6 4 Z M192 124 l12 10 -6 4 Z" fill="#ff7a45"/>
+<path d="M30 124 h40 M330 124 h50" stroke="#ffffff70" stroke-width="3" stroke-linecap="round"/>
+</svg>
+<p><small>Hinweis 3 von 3</small>Wir paddeln zu zweit, in einem Boot mit durchsichtigem Boden. Unter uns: Seetang und mit etwas Glück Robben.</p>
+</article>
+
+<article class="card" id="reveal">
+<div class="ticket">
+<small>Dein Geschenk</small>
+<h2>Sunset Clear-Kayak Tour in Kapstadt</h2>
+<dl>
+<dt>Wann</dt><dd>Dienstag, 16. Februar 2027, 18:00</dd>
+<dt>Dauer</dt><dd>1,5 Stunden im Abendlicht</dd>
+<dt>Wo</dt><dd>Granger Bay, Mouille Point</dd>
+<dt>Wer</dt><dd>Wir beide, in einem gläsernen Kajak</dd>
+</dl>
+<p class="note"><a href="https://www.atlanticadventures.co.za/">Mehr über die Tour bei Atlantic Adventures</a><br>Schon gebucht. Du musst nur Lust auf Abendlicht, Meer und mich haben.</p>
+</div>
+</article>
+
+</div>
+<nav>
+<button class="ghost" id="prev" aria-label="Vorheriges Bild">Zurück</button>
+<div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<button id="next">Weiter</button>
+</nav>
+</section>
+
+<p class="from">Frohe Weihnachten, von Jan</p>
+</main>
+<script>
+{
+const deck=document.getElementById('deck'),cards=[...deck.children],dots=[...document.querySelectorAll('#dots i')],prev=document.getElementById('prev'),next=document.getElementById('next');
+let i=0;
+const show=n=>{i=Math.max(0,Math.min(cards.length-1,n));deck.scrollTo({left:cards[i].offsetLeft-deck.offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+const sync=()=>{i=Math.round(deck.scrollLeft/deck.clientWidth);dots.forEach((d,k)=>d.classList.toggle('on',k===i));prev.disabled=i===0;next.textContent=i===cards.length-1?'Von vorn':i===cards.length-2?'Aufdecken':'Weiter'};
+deck.addEventListener('scroll',()=>requestAnimationFrame(sync),{passive:true});
+prev.addEventListener('click',()=>show(i-1));
+next.addEventListener('click',()=>show(i===cards.length-1?0:i+1));
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
+const ro=new ResizeObserver(()=>{deck.scrollLeft=cards[i].offsetLeft-deck.offsetLeft});ro.observe(deck);
+sync();
+}
+</script>
+</body>
+</html>
