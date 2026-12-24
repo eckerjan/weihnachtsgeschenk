@@ -35,6 +35,8 @@ button[disabled]{opacity:.35;cursor:default}
 .ticket dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:17px}
 .ticket dt{opacity:.85}.ticket dd{margin:0;font-weight:600}
 .ticket a{color:#fff;font-weight:800}.ticket .note{margin:18px 0 0;font-size:16px;border-top:2px dashed #ffffff80;padding-top:14px}
+.reveal{background:transparent;gap:14px}
+.site{display:block;width:100%;height:max(440px,62vh);border:0;border-radius:22px;background:#fff}
 .from{margin:22px 0 0;color:var(--soft);text-align:center}
 @media(prefers-reduced-motion:no-preference){.deck{scroll-behavior:smooth}}
 </style>
@@ -142,7 +144,7 @@ button[disabled]{opacity:.35;cursor:default}
 <p><small>Hinweis 3 von 3</small>Wir paddeln zu zweit, in einem Boot mit durchsichtigem Boden. Unter uns: Seetang und mit etwas Glück Pinguine.</p>
 </article>
 
-<article class="card" id="reveal">
+<article class="card reveal" id="reveal">
 <div class="ticket">
 <small>Dein Geschenk</small>
 <h2>Sunset Clear-Kayak Tour in Kapstadt</h2>
@@ -154,6 +156,7 @@ button[disabled]{opacity:.35;cursor:default}
 </dl>
 <p class="note"><a href="https://www.atlanticadventures.co.za/">Mehr über die Tour bei Atlantic Adventures</a><br>Schon gebucht. Du musst nur Lust auf Abendlicht, Meer und mich haben.</p>
 </div>
+<iframe class="site" src="https://www.atlanticadventures.co.za/" title="Atlantic Adventures: Clear-Kayak-Touren in Kapstadt" loading="lazy" referrerpolicy="no-referrer"></iframe>
 </article>
 
 </div>
@@ -170,7 +173,7 @@ button[disabled]{opacity:.35;cursor:default}
 const deck=document.getElementById('deck'),cards=[...deck.children],dots=[...document.querySelectorAll('#dots i')],prev=document.getElementById('prev'),next=document.getElementById('next');
 let i=0;
 const show=n=>{i=Math.max(0,Math.min(cards.length-1,n));deck.scrollTo({left:cards[i].offsetLeft-deck.offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
-const sync=()=>{i=Math.round(deck.scrollLeft/deck.clientWidth);dots.forEach((d,k)=>d.classList.toggle('on',k===i));prev.disabled=i===0;next.textContent=i===cards.length-1?'Von vorn':i===cards.length-2?'Aufdecken':'Weiter'};
+const sync=()=>{i=Math.max(0,Math.min(cards.length-1,Math.round(deck.scrollLeft/(cards[1].offsetLeft-cards[0].offsetLeft))));dots.forEach((d,k)=>d.classList.toggle('on',k===i));prev.disabled=i===0;next.textContent=i===cards.length-1?'Von vorn':i===cards.length-2?'Aufdecken':'Weiter'};
 deck.addEventListener('scroll',()=>requestAnimationFrame(sync),{passive:true});
 prev.addEventListener('click',()=>show(i-1));
 next.addEventListener('click',()=>show(i===cards.length-1?0:i+1));
